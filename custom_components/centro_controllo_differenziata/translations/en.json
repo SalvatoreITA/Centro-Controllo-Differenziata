@@ -1,0 +1,369 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Centro Controllo Raccolta Differenziata",
+        "description": "Name this calendar (e.g. Home).",
+        "data": {
+          "nome": "Name"
+        }
+      },
+      "settimana": {
+        "title": "Weekly schedule",
+        "description": "Set the waste on the **collection day**. Each day can have several, also on alternate weeks.",
+        "sections": {
+          "lunedi": {
+            "name": "Monday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "martedi": {
+            "name": "Tuesday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "mercoledi": {
+            "name": "Wednesday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "giovedi": {
+            "name": "Thursday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "venerdi": {
+            "name": "Friday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "sabato": {
+            "name": "Saturday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "domenica": {
+            "name": "Sunday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          }
+        }
+      },
+      "colori": {
+        "title": "Bin colors",
+        "description": "Pick the bin color for each waste type."
+      }
+    },
+    "error": {
+      "nome_non_valido": "Invalid name",
+      "nuova_data_obbligatoria": "Move needs a new date",
+      "stessa_data": "New date must differ",
+      "rifiuti_obbligatori": "Pick at least one waste to add"
+    },
+    "abort": {
+      "already_configured": "A calendar with this name already exists"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure calendar",
+        "menu_options": {
+          "settimana": "🗓️ Weekly schedule",
+          "colori": "🎨 Bin colors",
+          "eccezione_aggiungi": "➕ Add exception",
+          "eccezione_rimuovi": "➖ Remove exceptions"
+        }
+      },
+      "settimana": {
+        "title": "Weekly schedule",
+        "description": "Set the waste on the **collection day**. Each day can have several, also on alternate weeks.",
+        "sections": {
+          "lunedi": {
+            "name": "Monday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "martedi": {
+            "name": "Tuesday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "mercoledi": {
+            "name": "Wednesday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "giovedi": {
+            "name": "Thursday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "venerdi": {
+            "name": "Friday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "sabato": {
+            "name": "Saturday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          },
+          "domenica": {
+            "name": "Sunday",
+            "data": {
+              "ogni": "Every week",
+              "pari": "Even weeks only",
+              "dispari": "Odd weeks only"
+            },
+            "data_description": {
+              "ogni": "You can pick more than one. Type a custom one and press enter.",
+              "pari": "Collected only in even ISO weeks.",
+              "dispari": "Collected only in odd ISO weeks."
+            }
+          }
+        }
+      },
+      "eccezione_aggiungi": {
+        "title": "Add exception",
+        "description": "**Skip**, **Move** or **Add** a pickup.",
+        "data": {
+          "data": "Date",
+          "tipo": "Type",
+          "nuova_data": "New date (Move only)",
+          "rifiuti": "Waste",
+          "nota": "Note"
+        },
+        "data_description": {
+          "rifiuti": "Empty = all waste of that day (Skip/Move).",
+          "nota": "Optional, e.g. Christmas."
+        }
+      },
+      "eccezione_rimuovi": {
+        "title": "Remove exceptions",
+        "data": {
+          "da_rimuovere": "Exceptions to remove",
+          "rimuovi_passate": "Also remove all past ones"
+        }
+      },
+      "colori": {
+        "title": "Bin colors",
+        "description": "Pick the bin color for each waste type."
+      }
+    },
+    "error": {
+      "nome_non_valido": "Invalid name",
+      "nuova_data_obbligatoria": "Move needs a new date",
+      "stessa_data": "New date must differ",
+      "rifiuti_obbligatori": "Pick at least one waste to add"
+    },
+    "abort": {
+      "nessuna_eccezione": "No exceptions to remove",
+      "nessun_rifiuto": "Add at least one waste to the schedule first"
+    }
+  },
+  "selector": {
+    "tipo_eccezione": {
+      "options": {
+        "salta": "Skip",
+        "sposta": "Move",
+        "aggiungi": "Add"
+      }
+    }
+  },
+  "entity": {
+    "time": {
+      "orario_notifica": {
+        "name": "Reminder time"
+      }
+    },
+    "select": {
+      "modalita_promemoria": {
+        "name": "Reminder mode",
+        "state": {
+          "sera_prima": "Evening before",
+          "mattina_stessa": "Same day"
+        }
+      }
+    },
+    "number": {
+      "ripeti_ogni": {
+        "name": "Repeat reminder every"
+      },
+      "ripetizioni_max": {
+        "name": "Max repeats"
+      }
+    },
+    "switch": {
+      "notifica_push": {
+        "name": "Push notification"
+      },
+      "notifica_alexa": {
+        "name": "Alexa notification"
+      },
+      "notifica_google": {
+        "name": "Google notification"
+      },
+      "portati_fuori": {
+        "name": "Taken out"
+      }
+    },
+    "sensor": {
+      "rifiuto_oggi": {
+        "name": "Pickup today"
+      },
+      "rifiuto_domani": {
+        "name": "Pickup tomorrow"
+      },
+      "prossimo_ritiro": {
+        "name": "Next pickup"
+      },
+      "da_portare_fuori": {
+        "name": "To take out"
+      }
+    },
+    "binary_sensor": {
+      "ritiro_oggi": {
+        "name": "Pickup today"
+      },
+      "da_esporre": {
+        "name": "Waste to take out"
+      }
+    },
+    "calendar": {
+      "calendario": {
+        "name": "Calendar"
+      }
+    }
+  },
+  "services": {
+    "invia_promemoria": {
+      "name": "Send reminder",
+      "description": "Fire the reminder now.",
+      "fields": {
+        "entry_id": {
+          "name": "Calendar",
+          "description": "Empty = all."
+        }
+      }
+    },
+    "segna_portati_fuori": {
+      "name": "Mark waste taken out",
+      "description": "Confirm/undo: stops repeats.",
+      "fields": {
+        "entry_id": {
+          "name": "Calendar",
+          "description": "Empty = all."
+        },
+        "fatto": {
+          "name": "Done",
+          "description": "Off to undo."
+        }
+      }
+    }
+  }
+}
