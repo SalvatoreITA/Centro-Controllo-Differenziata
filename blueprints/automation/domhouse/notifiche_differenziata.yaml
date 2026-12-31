@@ -1,0 +1,300 @@
+blueprint:
+  name: DomHouse - Centro Controllo Raccolta Differenziata
+  description: >
+    Promemoria della raccolta differenziata.
+    Push, Google e Alexa si attivano/disattivano dagli interruttori del calendario
+    (anche dalla card). Scegli solo i target su cui inviare. Lascia vuoto un canale
+    per non usarlo.
+
+    La notifica push ha il pulsante **✓ Portati fuori**: confermando si fermano
+    le ripetizioni (gestito direttamente dall'integrazione).
+
+
+    Nei messaggi vocali puoi usare `{{ frase }}` (es. *il sacco dell'umido e il sacco della plastica*),
+    `{{ testo }}` (es. *Umido + Plastica*), `{{ quando }}` (*Stasera* / *Oggi*), `{{ giorno }}`, `{{ nome }}`.
+
+
+    ⚙️ **Versione**: 2.2.1
+
+    👨‍💻 **Sviluppatore**: Salvatore Lentini
+
+    🌐 **Sito Web**: [www.domhouse.it](https://www.domhouse.it)
+
+  domain: automation
+  author: DomHouse.it
+  source_url: https://github.com/SalvatoreITA/Centro-Controllo-Differenziata/blob/main/blueprints/automation/domhouse/notifiche_differenziata.yaml
+  input:
+    calendario:
+      name: Calendario
+      description: Il calendario del Centro Controllo Raccolta Differenziata.
+      selector:
+        config_entry:
+          integration: centro_controllo_differenziata
+
+    push:
+      name: Notifica push
+      icon: mdi:cellphone-message
+      input:
+        notify_devices:
+          name: Dispositivi notifica push (App Home Assistant)
+          description: >
+            Seleziona dalla tendina uno o più smartphone/tablet configurati con l'app Home Assistant.
+          default: []
+          selector:
+            device:
+              integration: mobile_app
+              multiple: true
+        notify_service:
+          name: Altri servizi notifica push (Opzionale / Avanzato)
+          description: >
+            Usa questo campo solo per servizi notify non legati all'app (es. Telegram, gruppi notify).
+            Scrivi il nome completo (es. notify.telegram) e premi Invio. Lascia vuoto se usi già la tendina qui sopra.
+          default: []
+          selector:
+            select:
+              options: []
+              multiple: true
+              custom_value: true
+        notifica_ha:
+          name: Notifica di Home Assistant
+          description: Crea anche una notifica persistente nella UI di Home Assistant.
+          default: false
+          selector:
+            boolean:
+        push_pulsante:
+          name: Testo pulsante conferma
+          default: "✓ Portati fuori"
+          selector:
+            text:
+
+    voce:
+      name: Annunci vocali
+      icon: mdi:bullhorn
+      input:
+        media_player_google:
+          name: Media player Google (TTS)
+          description: Altoparlanti Google/Nest su cui annunciare. Lascia vuoto per non usarli.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: media_player
+        tts_engine:
+          name: Motore TTS Google
+          description: "Entità TTS, es. tts.google_translate_it_it."
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: tts
+        media_player_alexa:
+          name: Media player Alexa
+          description: Dispositivi Alexa (richiede Alexa Media Player). Lascia vuoto per non usarli.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - integration: alexa_media
+                  domain: media_player
+        voce_ritiro:
+          name: Frase - giorno di ritiro
+          default: "{{ quando }} ricordati di portare fuori {{ frase }}"
+          selector:
+            text:
+        voce_nessuno:
+          name: Frase - nessun ritiro
+          default: "{{ quando }} non si butta niente"
+          selector:
+            text:
+        voce_ripetizione:
+          name: Frase - ripetizione
+          default: "Non dimenticare di portare fuori {{ frase }}"
+          selector:
+            text:
+        voce_ripetizioni:
+          name: Ripetizioni anche a voce
+          description: Se spento, le ripetizioni arrivano solo come push.
+          default: false
+          selector:
+            boolean:
+
+    condizioni:
+      name: Condizioni
+      icon: mdi:shield-home
+      collapsed: true
+      input:
+        allarme:
+          name: Allarme (facoltativo)
+          description: Gli annunci vocali partono solo con l'allarme disinserito.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: alarm_control_panel
+        vacanza_entita:
+          name: Entità vacanza (facoltativa)
+          description: Se questa entità è nello stato indicato sotto, non parte nessun avviso.
+          default: ""
+          selector:
+            entity:
+        vacanza_stato:
+          name: Stato vacanza
+          default: "Vacanza in Viaggio"
+          selector:
+            text:
+        avvisa_nessun_ritiro:
+          name: Avvisa anche quando non c'è ritiro
+          default: true
+          selector:
+            boolean:
+
+mode: queued
+max_exceeded: silent
+
+triggers:
+  - trigger: event
+    event_type: centro_controllo_differenziata_promemoria
+    event_data:
+      entry_id: !input calendario
+
+variables:
+  dev_push: !input notify_devices
+  svc_push: !input notify_service
+  # Converte i dispositivi scelti dalla tendina in servizi notify.mobile_app_...
+  dev_push_list: >-
+    {% set ns = namespace(services=[]) %}
+    {% for dev in dev_push or [] %}
+      {% set dev_name = device_attr(dev, 'name') %}
+      {% if dev_name %}
+        {% set ns.services = ns.services + ['notify.mobile_app_' ~ slugify(dev_name)] %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.services }}
+  # Servizi scritti a mano (accetta anche testo con virgole), con notify. davanti
+  manual_push_list: >-
+    {% set s = svc_push or [] %}
+    {% if s is string %}{% set s = s.split(',') %}{% endif %}
+    {% set ns = namespace(services=[]) %}
+    {% for x in s %}
+      {% set x = x | trim %}
+      {% if x %}
+        {% set ns.services = ns.services + [x if x.startswith('notify.') else 'notify.' ~ x] %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.services }}
+  push_list: "{{ (dev_push_list + manual_push_list) | unique | list }}"
+  notifica_ha: !input notifica_ha
+  push_pulsante: !input push_pulsante
+  media_player_google: !input media_player_google
+  tts_engine: !input tts_engine
+  media_player_alexa: !input media_player_alexa
+  voce_ripetizioni: !input voce_ripetizioni
+  allarme: !input allarme
+  vacanza_entita: !input vacanza_entita
+  vacanza_stato: !input vacanza_stato
+  avvisa_nessun_ritiro: !input avvisa_nessun_ritiro
+  ev: "{{ trigger.event.data }}"
+  nome: "{{ ev.nome }}"
+  testo: "{{ ev.testo }}"
+  frase: "{{ ev.frase }}"
+  quando: "{{ ev.quando }}"
+  giorno: "{{ ev.giorno }}"
+  ritiro: "{{ ev.ritiro }}"
+  ripetizione: "{{ ev.ripetizione | int(0) }}"
+  voce_ok: >-
+    {{ (allarme == '' or is_state(allarme, 'disarmed'))
+       and (ripetizione == 0 or voce_ripetizioni) }}
+  # ---------------------------------------------------------------- push
+  titolo: "♻ Differenziata {{ nome }}"
+  messaggio: >-
+    {%- if ritiro -%}
+    {{ ("📌 " ~ quando ~ " porta fuori i bidoni") if ripetizione == 0 else "📌 Ancora da portare fuori!" }}
+    {{- "\n🗑 Rifiuti: " ~ testo }}
+    {{- "\n📅 Ritiro: " ~ giorno ~ " " ~ ev.data_breve }}
+    {{- ("\n🔁 Promemoria n. " ~ (ripetizione + 1)) if ripetizione > 0 else "" }}
+    {%- else -%}
+    {{ "📌 " ~ quando ~ " non si butta niente" }}
+    {{- ("\n➡️ Prossimo ritiro: " ~ ev.prossimo_testo) if ev.prossimo_giorno else "" }}
+    {{- ("\n📅 " ~ ev.prossimo_giorno ~ " " ~ ev.prossimo_data_breve) if ev.prossimo_giorno else "" }}
+    {%- endif -%}
+  # ---------------------------------------------------------------- voce
+  voce_ritiro: !input voce_ritiro
+  voce_nessuno: !input voce_nessuno
+  voce_ripetizione: !input voce_ripetizione
+  messaggio_vocale: >-
+    {% if not ritiro %}{{ voce_nessuno }}{% elif ripetizione > 0 %}{{ voce_ripetizione }}{% else %}{{ voce_ritiro }}{% endif %}
+
+conditions:
+  - condition: template
+    value_template: "{{ vacanza_entita == '' or not is_state(vacanza_entita, vacanza_stato) }}"
+  - condition: template
+    value_template: "{{ ritiro or avvisa_nessun_ritiro }}"
+  - condition: template
+    value_template: "{{ not ev.portati_fuori }}"
+
+actions:
+  - parallel:
+      # ---------------------------------------------------------- Push
+      - if:
+          - condition: template
+            value_template: "{{ ev.notifica_push and push_list | count > 0 }}"
+        then:
+          - repeat:
+              for_each: "{{ push_list }}"
+              sequence:
+                - action: "{{ repeat.item }}"
+                  continue_on_error: true
+                  data:
+                    title: "{{ titolo }}"
+                    message: "{{ messaggio }}"
+                    data: >-
+                      {% if ritiro %}
+                        {{ {'tag': 'differenziata_' ~ ev.slug,
+                            'actions': [{'action': ev.azione_fatto, 'title': push_pulsante}]} }}
+                      {% else %}
+                        {{ {'tag': 'differenziata_' ~ ev.slug} }}
+                      {% endif %}
+
+      # ---------------------------------------------------------- Notifica HA
+      - if:
+          - condition: template
+            value_template: "{{ notifica_ha }}"
+        then:
+          - action: persistent_notification.create
+            continue_on_error: true
+            data:
+              notification_id: "differenziata_{{ ev.slug }}"
+              title: "{{ titolo }}"
+              message: "{{ messaggio }}"
+
+      # ---------------------------------------------------------- Google
+      - if:
+          - condition: template
+            value_template: >-
+              {{ ev.notifica_google and voce_ok
+                 and media_player_google | length > 0 and tts_engine != '' }}
+        then:
+          - action: tts.speak
+            continue_on_error: true
+            target:
+              entity_id: "{{ tts_engine }}"
+            data:
+              media_player_entity_id: "{{ media_player_google }}"
+              message: "{{ messaggio_vocale }}"
+
+      # ---------------------------------------------------------- Alexa
+      - if:
+          - condition: template
+            value_template: >-
+              {{ ev.notifica_alexa and voce_ok and media_player_alexa | length > 0 }}
+        then:
+          - action: notify.alexa_media
+            continue_on_error: true
+            data:
+              target: "{{ media_player_alexa }}"
+              data:
+                type: announce
+                method: spoken
+              message: "{{ messaggio_vocale }}"
