@@ -1,0 +1,14 @@
+{
+  "domain": "centro_controllo_differenziata",
+  "name": "Centro Controllo Raccolta Differenziata",
+  "codeowners": [
+    "@SalvatoreITA"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/SalvatoreITA/Centro-Controllo-Differenziata",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/SalvatoreITA/Centro-Controllo-Differenziata/issues",
+  "requirements": [],
+  "version": "2.2.1"
+}

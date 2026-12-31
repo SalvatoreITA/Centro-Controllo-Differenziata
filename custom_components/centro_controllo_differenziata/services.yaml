@@ -1,0 +1,20 @@
+invia_promemoria:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: centro_controllo_differenziata
+
+segna_portati_fuori:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: centro_controllo_differenziata
+    fatto:
+      required: false
+      default: true
+      selector:
+        boolean:

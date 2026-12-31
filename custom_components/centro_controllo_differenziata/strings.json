@@ -1,0 +1,369 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Centro Controllo Raccolta Differenziata",
+        "description": "Dai un nome al calendario (es. Casa, Casa al mare).",
+        "data": {
+          "nome": "Nome"
+        }
+      },
+      "settimana": {
+        "title": "Calendario settimanale",
+        "description": "Indica i rifiuti nel **giorno di RITIRO** (quando passa il camion). Ogni giorno può avere più rifiuti, anche a settimane alternate. Il promemoria \"sera prima\" o \"mattina stessa\" si sceglie poi dall'entità *Modalità promemoria*.",
+        "sections": {
+          "lunedi": {
+            "name": "Lunedì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "martedi": {
+            "name": "Martedì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "mercoledi": {
+            "name": "Mercoledì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "giovedi": {
+            "name": "Giovedì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "venerdi": {
+            "name": "Venerdì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "sabato": {
+            "name": "Sabato",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "domenica": {
+            "name": "Domenica",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          }
+        }
+      },
+      "colori": {
+        "title": "Colori dei bidoni",
+        "description": "Scegli il colore del bidone per ogni rifiuto: lo vedrai nella card e negli attributi dei sensori."
+      }
+    },
+    "error": {
+      "nome_non_valido": "Nome non valido",
+      "nuova_data_obbligatoria": "Per spostare serve la nuova data",
+      "stessa_data": "La nuova data deve essere diversa",
+      "rifiuti_obbligatori": "Scegli almeno un rifiuto da aggiungere"
+    },
+    "abort": {
+      "already_configured": "Esiste già un calendario con questo nome"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura calendario",
+        "menu_options": {
+          "settimana": "🗓️ Calendario settimanale",
+          "colori": "🎨 Colori dei bidoni",
+          "eccezione_aggiungi": "➕ Aggiungi eccezione (festività, spostamenti)",
+          "eccezione_rimuovi": "➖ Rimuovi eccezioni"
+        }
+      },
+      "settimana": {
+        "title": "Calendario settimanale",
+        "description": "Indica i rifiuti nel **giorno di RITIRO** (quando passa il camion). Ogni giorno può avere più rifiuti, anche a settimane alternate. Il promemoria \"sera prima\" o \"mattina stessa\" si sceglie poi dall'entità *Modalità promemoria*.",
+        "sections": {
+          "lunedi": {
+            "name": "Lunedì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "martedi": {
+            "name": "Martedì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "mercoledi": {
+            "name": "Mercoledì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "giovedi": {
+            "name": "Giovedì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "venerdi": {
+            "name": "Venerdì",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "sabato": {
+            "name": "Sabato",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          },
+          "domenica": {
+            "name": "Domenica",
+            "data": {
+              "ogni": "Ogni settimana",
+              "pari": "Solo settimane pari",
+              "dispari": "Solo settimane dispari"
+            },
+            "data_description": {
+              "ogni": "Puoi scegliere più rifiuti (es. Umido + Plastica). Per un rifiuto non in lista scrivilo e premi invio.",
+              "pari": "Rifiuti ritirati solo nelle settimane ISO pari.",
+              "dispari": "Rifiuti ritirati solo nelle settimane ISO dispari."
+            }
+          }
+        }
+      },
+      "eccezione_aggiungi": {
+        "title": "Aggiungi eccezione",
+        "description": "**Salta**: quel giorno non si ritira.\n**Sposta**: il ritiro passa alla nuova data.\n**Aggiungi**: ritiro extra in quella data.",
+        "data": {
+          "data": "Data",
+          "tipo": "Tipo",
+          "nuova_data": "Nuova data (solo per Sposta)",
+          "rifiuti": "Rifiuti",
+          "nota": "Nota"
+        },
+        "data_description": {
+          "rifiuti": "Vuoto = tutti i rifiuti di quel giorno (per Salta/Sposta).",
+          "nota": "Facoltativa, es. Natale."
+        }
+      },
+      "eccezione_rimuovi": {
+        "title": "Rimuovi eccezioni",
+        "data": {
+          "da_rimuovere": "Eccezioni da rimuovere",
+          "rimuovi_passate": "Rimuovi anche tutte quelle passate"
+        }
+      },
+      "colori": {
+        "title": "Colori dei bidoni",
+        "description": "Scegli il colore del bidone per ogni rifiuto: lo vedrai nella card e negli attributi dei sensori."
+      }
+    },
+    "error": {
+      "nome_non_valido": "Nome non valido",
+      "nuova_data_obbligatoria": "Per spostare serve la nuova data",
+      "stessa_data": "La nuova data deve essere diversa",
+      "rifiuti_obbligatori": "Scegli almeno un rifiuto da aggiungere"
+    },
+    "abort": {
+      "nessuna_eccezione": "Non ci sono eccezioni da rimuovere",
+      "nessun_rifiuto": "Prima inserisci almeno un rifiuto nel calendario"
+    }
+  },
+  "selector": {
+    "tipo_eccezione": {
+      "options": {
+        "salta": "Salta",
+        "sposta": "Sposta",
+        "aggiungi": "Aggiungi"
+      }
+    }
+  },
+  "entity": {
+    "time": {
+      "orario_notifica": {
+        "name": "Orario notifica"
+      }
+    },
+    "select": {
+      "modalita_promemoria": {
+        "name": "Modalità promemoria",
+        "state": {
+          "sera_prima": "Sera prima del ritiro",
+          "mattina_stessa": "Giorno stesso del ritiro"
+        }
+      }
+    },
+    "number": {
+      "ripeti_ogni": {
+        "name": "Ripeti promemoria ogni"
+      },
+      "ripetizioni_max": {
+        "name": "Ripetizioni massime"
+      }
+    },
+    "switch": {
+      "notifica_push": {
+        "name": "Notifica Push"
+      },
+      "notifica_alexa": {
+        "name": "Notifica Alexa"
+      },
+      "notifica_google": {
+        "name": "Notifica Google"
+      },
+      "portati_fuori": {
+        "name": "Portati fuori"
+      }
+    },
+    "sensor": {
+      "rifiuto_oggi": {
+        "name": "Ritiro oggi"
+      },
+      "rifiuto_domani": {
+        "name": "Ritiro domani"
+      },
+      "prossimo_ritiro": {
+        "name": "Prossimo ritiro"
+      },
+      "da_portare_fuori": {
+        "name": "Da portare fuori"
+      }
+    },
+    "binary_sensor": {
+      "ritiro_oggi": {
+        "name": "C'è ritiro oggi"
+      },
+      "da_esporre": {
+        "name": "Rifiuti da esporre"
+      }
+    },
+    "calendar": {
+      "calendario": {
+        "name": "Calendario"
+      }
+    }
+  },
+  "services": {
+    "invia_promemoria": {
+      "name": "Invia promemoria",
+      "description": "Lancia subito il promemoria (utile per provare il blueprint).",
+      "fields": {
+        "entry_id": {
+          "name": "Calendario",
+          "description": "Vuoto = tutti i calendari."
+        }
+      }
+    },
+    "segna_portati_fuori": {
+      "name": "Segna rifiuti portati fuori",
+      "description": "Conferma (o annulla) che i rifiuti del prossimo ritiro sono fuori: ferma le ripetizioni.",
+      "fields": {
+        "entry_id": {
+          "name": "Calendario",
+          "description": "Vuoto = tutti i calendari."
+        },
+        "fatto": {
+          "name": "Fatto",
+          "description": "Off per annullare."
+        }
+      }
+    }
+  }
+}
